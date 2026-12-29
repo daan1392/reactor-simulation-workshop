@@ -58,7 +58,7 @@ RUN pip install \
 ARG NUCLEAR_DATA_URL=https://github.com/daan1392/reactor-simulation-workshop/releases/download/nuclear-data-v1/workshop-endfb-viii.0.tar.xz
 ARG NUCLEAR_DATA_SHA256=e169173204f792661512d9560d0e4908b91a333e350c1cdd9aed43a62837f71f
 RUN mkdir -p /opt/nuclear-data && \
-    wget -q -O /tmp/nuclear-data.tar.xz ${NUCLEAR_DATA_URL} && \
+    for part in 1 2; do wget -q -O - ${NUCLEAR_DATA_URL}.part${part} || exit 1; done > /tmp/nuclear-data.tar.xz && \
     echo "${NUCLEAR_DATA_SHA256}  /tmp/nuclear-data.tar.xz" | sha256sum -c - && \
     tar -xf /tmp/nuclear-data.tar.xz -C /opt/nuclear-data && \
     rm /tmp/nuclear-data.tar.xz

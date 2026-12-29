@@ -24,6 +24,7 @@ mkdir full && tar -xf full.tar.xz -C full
 python nuclear-data/build_library.py full/endfb-viii.0-hdf5 library
 tar -cJf workshop-endfb-viii.0.tar.xz -C library .
 sha256sum workshop-endfb-viii.0.tar.xz
+split -n 2 --numeric-suffixes=1 -a 1 workshop-endfb-viii.0.tar.xz workshop-endfb-viii.0.tar.xz.part
 ```
 
-Upload the archive as a GitHub release file, and update the URL and checksum in the `Dockerfile`.
+Upload both parts to a GitHub release, and update the URL and checksum in the `Dockerfile`.
