@@ -18,7 +18,7 @@ The workshop also includes supplementary materials on advanced topics such as:
 
 To make this workshop accessible to everyone, we've simplified the setup process by providing a pre-configured Docker environment. This container includes:
 - A complete OpenMC installation.
-- Pre-installed nuclear data library (ENDF/B-VIII.0).
+- Pre-installed nuclear data (a reduced ENDF/B-VIII.0 library).
 - All required Python packages.
 - An organized folder structure for the workshop materials.
 
@@ -63,7 +63,7 @@ To make this workshop accessible to everyone, we've simplified the setup process
     You can download the repository as a ZIP file and unzip it instead, however you will then have to navigate to this folder in command line using cd (change directory) and then executing "docker build -t reactor-workshop ." in this folder.
     </details>
 > [!NOTE]
-> Building the environment may take considerable time because the full ENDF/B-VIII.0 nuclear data library is downloaded at six different temperatures. This library is approximately 17 GB in size, so ensure your machine has sufficient storage space available before proceeding.
+> The image contains a reduced ENDF/B-VIII.0 library of about 2.7 GB, with the nuclides and temperatures used in the workshop. See [nuclear-data](nuclear-data/README.md) for its contents and how to extend it.
 
 3. **Run the Docker Container**  
     Enable graphics linking between your OS and Docker, make sure that the notebooks are saved to your computer when closing the Docker container and then run the container:  
