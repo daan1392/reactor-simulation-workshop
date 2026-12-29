@@ -52,16 +52,18 @@ RUN pip install \
     openmc_depletion_plotter \
     openmc_data
 
-RUN mkdir -p ${HOME}/data
-
 # Download nuclear data
-# ENDFB-8.0
-RUN cd ${HOME}/data && \
-    wget -O nndc-b8.0.tar.xz https://anl.box.com/shared/static/uhbxlrx7hvxqw27psymfbhi7bx7s6u6a.xz && \
-    mkdir nndc-b8.0-hdf5 && \
-    tar -xf nndc-b8.0.tar.xz -C nndc-b8.0-hdf5
+# A trimmed ENDF/B-VIII.0 library, see nuclear-data/README.md. It is stored outside
+# ${HOME}, so that Docker does not copy it into the volume with the notebooks.
+ARG NUCLEAR_DATA_URL=https://github.com/daan1392/reactor-simulation-workshop/releases/download/nuclear-data-v1/workshop-endfb-viii.0.tar.xz
+ARG NUCLEAR_DATA_SHA256=e169173204f792661512d9560d0e4908b91a333e350c1cdd9aed43a62837f71f
+RUN mkdir -p /opt/nuclear-data && \
+    for part in 1 2; do wget -q -O - ${NUCLEAR_DATA_URL}.part${part} || exit 1; done > /tmp/nuclear-data.tar.xz && \
+    echo "${NUCLEAR_DATA_SHA256}  /tmp/nuclear-data.tar.xz" | sha256sum -c - && \
+    tar -xf /tmp/nuclear-data.tar.xz -C /opt/nuclear-data && \
+    rm /tmp/nuclear-data.tar.xz
 
-ENV OPENMC_CROSS_SECTIONS=${HOME}/data/nndc-b8.0-hdf5/endfb-viii.0-hdf5/cross_sections.xml
+ENV OPENMC_CROSS_SECTIONS=/opt/nuclear-data/cross_sections.xml
 
 # Copy workshop files
 COPY Datalabs/ ${HOME}/Datalabs/
